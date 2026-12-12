@@ -1,1 +1,0 @@
-com.itmecasey.aeroflux.compat.kubejs.AeroFluxKubeJSPlugin

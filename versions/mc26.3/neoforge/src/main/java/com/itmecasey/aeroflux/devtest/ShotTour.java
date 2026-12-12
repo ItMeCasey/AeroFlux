@@ -720,8 +720,8 @@ public final class ShotTour {
             Minecraft game = Minecraft.getInstance();
             java.lang.reflect.Method press = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onButton", long.class, net.minecraft.client.input.MouseButtonInfo.class, int.class);
             press.setAccessible(true);
-            press.invoke(game.mouseHandler, game.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(0, 0), 1);
-            press.invoke(game.mouseHandler, game.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(0, 0), 0);
+            press.invoke(game.mouseHandler, game.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
+            press.invoke(game.mouseHandler, game.getWindow().handle(), new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
         } catch (ReflectiveOperationException e) {
             AeroFlux.LOGGER.warn("AEROFLUX-SHOTS could not click", e);
         }
