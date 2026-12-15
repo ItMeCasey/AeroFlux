@@ -5,10 +5,10 @@ Written 2026-11-09 after the status closeout. Every claim of "seen in a real cli
 Launch a tour only through `launch-isolated.ps1`, on a desktop name of your own (`-Desktop AFTest`): other sessions call `-Kill` on the default `MCTest` desktop and that ends your client. Example:
 
 ```
-powershell -File C:\Users\casey\.claude\tools\launch-isolated.ps1 -Run -Desktop AFTest -WorkDir <build folder> -Command "set AEROFLUX_SHOTS=<mode>&& .\gradlew.bat runClient --no-daemon <extra arguments>"
+powershell -File %USERPROFILE%\.claude\tools\launch-isolated.ps1 -Run -Desktop AFTest -WorkDir <build folder> -Command "set AEROFLUX_SHOTS=<mode>&& .\gradlew.bat runClient --no-daemon <extra arguments>"
 ```
 
-Use JDK 21 (`JAVA_HOME=C:\Users\casey\tools\jdk-21`) when you run Gradle from a shell.
+Use JDK 21 (`JAVA_HOME=%USERPROFILE%\tools\jdk-21`) when you run Gradle from a shell.
 
 | `AEROFLUX_SHOTS` | What it does | Where |
 |---|---|---|
