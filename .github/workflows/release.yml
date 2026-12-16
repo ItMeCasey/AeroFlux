@@ -1,13 +1,7 @@
 name: release
-
-# Push a tag such as v2026.11.8 to build only the builds whose own mod_version equals the tag (unit tests; the in-game self-test
-# runs in the build workflow on the same commit, so it is not repeated), publish a GitHub prerelease and upload those jars to
-# CurseForge. The other builds are skipped and never re-uploaded; the run fails only when no build matches the tag.
-# Needs the repository secret CURSEFORGE_TOKEN (a CurseForge upload API token).
-# Run by hand (Actions, release, Run workflow) it builds and tests only, unless "publish" is ticked.
 on:
   push:
-    tags: ['v*']
+    tags: ['v20*', '20*']
   workflow_dispatch:
     inputs:
       release_type:
@@ -16,141 +10,21 @@ on:
         options: [beta, alpha, release]
         default: beta
       publish:
-        description: Upload to CurseForge (off builds and attaches the jars to the run only)
+        description: Upload to CurseForge
         type: boolean
         default: false
       dry_run:
-        description: Check the CurseForge plan (jars, game version ids, relations) without uploading
+        description: Print the CurseForge upload plan, uploading nothing
         type: boolean
         default: false
-
 permissions:
   contents: write
-
 jobs:
-  # Picks the builds whose own mod_version equals the tag (the newest mod_version for a manual run) with
-  # .github/scripts/plan_matrix.py. The run fails when no build has that version.
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      version: ${{ steps.plan.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Pick the builds for this tag
-        id: plan
-        run: |
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; else tag=""; fi
-          python3 -I .github/scripts/plan_matrix.py release --tag "$tag" --require-any
-
-  # Unit tests and the jar for each picked build. Needs shared-core green too.
-  build:
-    needs: plan
-    name: Build ${{ matrix.name }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: true
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v4
-      # Gradle runs on the last JDK listed and its toolchain support finds the project's own
-      # Java version among the others. Forge 1.21.1 and 26.x also want Java 8 for run tasks.
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: |
-            8
-            17
-            25
-            21
-          cache: gradle
-      - name: Build jar
-        working-directory: ${{ matrix.dir }}
-        env:
-          IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
-          IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
-        run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: aeroflux-${{ matrix.name }}
-          path: ${{ matrix.dir }}/build/libs/*.jar
-          if-no-files-found: error
-
-  publish:
-    needs: [plan, build]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-          pattern: aeroflux-*
-
-      - name: Check the version
-        id: version
-        run: echo "version=${{ needs.plan.outputs.version }}" >> "$GITHUB_OUTPUT"
-
-      # The hand-written changelog for this version wins; without one the notes are the commit subjects since the last tag.
-      - name: Write the release notes
-        run: |
-          version="${{ steps.version.outputs.version }}"
-          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
-          {
-            if [ -f "curseforge/CHANGELOG_${version}.md" ]; then
-              sed '1{/^## /d}' "curseforge/CHANGELOG_${version}.md"
-            else
-              echo "Changes:"
-              if [ -n "$previous" ]; then git log --no-merges --pretty='format:- %s' "$previous..${GITHUB_SHA}"; else git log --no-merges -n 20 --pretty='format:- %s'; fi
-            fi
-            echo
-            echo
-            echo "Builds for Minecraft 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1 on Forge and NeoForge; only the builds whose version is $version are in this release. Guide: https://itmecasey.com/wiki/aeroflux/"
-          } > notes.md
-          cat notes.md
-
-      - name: Collect the jars
-        run: python3 .github/scripts/publish_curseforge.py --artifacts artifacts --version "${{ steps.version.outputs.version }}" --collect dist
-
-      - name: GitHub release
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "${GITHUB_REF_NAME}" dist/*.jar \
-            --title "AeroFlux ${{ steps.version.outputs.version }}" \
-            --notes-file notes.md \
-            --prerelease
-
-      - name: Check the CurseForge plan
-        if: inputs.dry_run
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: |
-          python3 .github/scripts/publish_curseforge.py \
-            --artifacts artifacts \
-            --version "${{ steps.version.outputs.version }}" \
-            --changelog-file notes.md \
-            --release-type "${{ inputs.release_type || 'beta' }}" \
-            --dry-run
-
-      - name: Upload to CurseForge
-        if: (github.ref_type == 'tag' || inputs.publish) && !inputs.dry_run
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: |
-          python3 .github/scripts/publish_curseforge.py \
-            --artifacts artifacts \
-            --version "${{ steps.version.outputs.version }}" \
-            --changelog-file notes.md \
-            --release-type "${{ inputs.release_type || 'beta' }}"
-
-      - name: Keep the jars with the run
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-jars
-          path: dist/*.jar
+  ci:
+    uses: ItMeCasey/mod-ci/.github/workflows/release.yml@migrate14
+    with:
+      ci_ref: migrate14
+      release_type: ${{ inputs.release_type || 'beta' }}
+      publish: ${{ inputs.publish || false }}
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit

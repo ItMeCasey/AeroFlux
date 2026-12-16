@@ -1,0 +1,76 @@
+{
+  "forbidden_in_jar": "/dev/",
+  "id": "aeroflux",
+  "name": "AeroFlux",
+  "layout": "versions/mc{mc}/{loader}",
+  "curseforge": {
+    "project_id": 1778368,
+    "optional_by_build": {
+      "neoforge-26.3": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "applied-energistics-2"
+      ],
+      "forge-26.2": [
+        "wthit"
+      ],
+      "neoforge-26.2": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "applied-energistics-2",
+        "wthit"
+      ],
+      "forge-26.1.2": [
+        "wthit"
+      ],
+      "neoforge-26.1.2": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "kubejs",
+        "applied-energistics-2"
+      ],
+      "forge-1.21.1": [
+        "jei"
+      ],
+      "neoforge-1.21.1": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "emi",
+        "kubejs",
+        "applied-energistics-2",
+        "wthit",
+        "crafttweaker"
+      ],
+      "forge-1.20.1": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "emi",
+        "kubejs",
+        "applied-energistics-2",
+        "wthit",
+        "crafttweaker"
+      ],
+      "neoforge-1.20.1": [
+        "jade",
+        "the-one-probe",
+        "jei",
+        "roughly-enough-items",
+        "emi",
+        "kubejs",
+        "applied-energistics-2",
+        "wthit",
+        "crafttweaker"
+      ]
+    }
+  }
+}
