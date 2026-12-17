@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: No GitHub account? Report on Discord
+    url: https://discord.gg/8Rq8MqMgEW
+    about: Post it in the mod's Discord channels instead.
