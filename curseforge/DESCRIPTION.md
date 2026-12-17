@@ -1,5 +1,7 @@
 ![AeroFlux](https://media.forgecdn.net/attachments/description/1778368/description_cd7115a7-a153-4c83-9912-b8b161fe7eaf.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/8Rq8MqMgEW)
+
 # Power your world with sunlight and moonlight
 
 AeroFlux adds two glowing fluids to Minecraft. Aero Flux comes from the sun and Moon Flux comes from the moon. Put a collector out under the sky, let it fill a tank, and use what it gathers to run a whole workshop of machines: they smelt, grind, saw, enchant, craft, sift, breed, repair and grow things for you. There's nothing to mine and nothing to burn.
