@@ -1,0 +1,42 @@
+folder: AeroFlux
+name: AeroFlux
+discord: https://discord.gg/8Rq8MqMgEW
+summary: Gather power from the sun and the moon and run a whole workshop of machines on it.
+intro: Put a collector under the sky, let it fill a tank, and use what it gathers to run your machines. There's nothing to mine and
+  nothing to burn.
+sections:
+- header: features
+  title: Features
+  text: '- **Two fluids:** Aero Flux from the sun by day, Moon Flux from the moon at night. Blend them into Twilight Flux.
+
+    - **Machines** that smelt, grind, saw, craft, sift, enchant, repair, breed and grow things.
+
+    - **Six tiers**, from Copper to Fluxium, raised in place with an Upgrade Card.
+
+    - **Thin pipes** that share a block, so one run carries fluids, items, redstone and energy side by side.
+
+    - **Tools** to rotate machines, edit pipes and copy settings onto a whole area at once.'
+- header: compat
+  title: Compatibility
+  text: '- Recipe imports from Create, Mekanism, Immersive Engineering, Thermal, Ender IO and more
+
+    - Mekanism gas, Applied Energistics 2 and Create stress
+
+    - BEI, JEI, EMI and REI
+
+    - Show Me What This Is, Jade, The One Probe and WTHIT
+
+    - ModJS, KubeJS and CraftTweaker scripting'
+faq:
+- - Does it add ores or world generation?
+  - No. Everything is crafted.
+- - Can I change the speeds?
+  - Yes, in the config.
+- - Can I use it in my modpack?
+  - Yes.
+series: ItMeCasey
+related:
+- PrimaMateria
+- skyblock-resources
+- HollowCrustMiningDimension
+wiki: https://itmecasey.com/wiki/aeroflux/
