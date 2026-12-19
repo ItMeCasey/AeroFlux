@@ -59,3 +59,28 @@ versions/*/*/devlibs/
 
 # dev run logs
 versions/*/*/run-data/logs/
+
+# Build, IDE, and runtime outputs
+run-data/
+runs/
+logs/
+crash-reports/
+dist/
+release/
+*.launch
+
+# Agent worktrees, scratchpads, temp scripts, and review artifacts
+worktrees/
+local-maven/
+devlibs/
+scratch/
+scratchpad/
+tmp/
+temp/
+*.tmp
+*.bak
+*_tmp.py
+*_scratch.py
+docs/frames/
+frames/
+sound-review/
