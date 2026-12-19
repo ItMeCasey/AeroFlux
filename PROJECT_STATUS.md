@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-11-13
+Updated: 2026-12-13
 Summary: All ten builds (Forge and NeoForge on 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1) have the full machine, pipe and tool set and pass the in-game self-test; 2026.11.8 and 2026.11.9 are released, and 2026.11.12 (optional ModJS scripting, and no hint text anywhere in the game) is built and waiting for the project manager to release; what stays open is nothing but a possible balance re-check, which is Casey's. Mods that have no build for a loader or version are n/a there, not open. Modrinth is on hold.
 Spend: none
 
@@ -109,3 +109,6 @@ Spend: none
 - [x] 2026.11.11 (Forge and NeoForge 26.3 only): mouse button fix for the 26.3 renumbering; compiled, not yet tried in a client (w:1)
 - [x] ModJS scripting (2026.11.12, all ten builds: the AeroFlux global with machineFinished, pipeModeChanged and tierUpgraded events, reads of machines, Flux, pipe networks and a player's chunk loaders, and a recipe builder for the six recipe machines; docs/scripting.md and the wiki page; 22 unit tests run real JavaScript in Rhino, and the 26.1.2 NeoForge self test checks the reads and events and runs a script through ModJS itself) (w:4)
 - [x] No hints (2026.11.12, all ten builds: the guide book and the advancements are gone, and tooltips and screens show names and values only; the removed texts are listed in the 2026.11.12 changelog notes and in the project manager report; hover frames on 26.1.2 Forge and NeoForge) (w:3)
+
+## Listing gallery
+- [x] CurseForge gallery: 34 Diorama pictures uploaded, titled and seen on the Media tab (w:2)

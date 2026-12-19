@@ -1,0 +1,210 @@
+{
+  "curseforgeProject": "1778368",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1778368/media",
+  "images": [
+    {
+      "file": "fluxium_flux_purifier.png",
+      "title": "Fluxium Purifier",
+      "description": "Triples ores using an additional water supply. Also available in Copper, Iron, Gold, Diamond, Netherite tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "flux_sifter.png",
+      "title": "Copper Sifter",
+      "description": "A powered sieve processes materials with a mesh. Also available in Iron, Gold, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "iron_flux_blender.png",
+      "title": "Iron Blender",
+      "description": "Blends Aero Flux with Moon Flux into Twilight Flux. Also available in Copper, Gold, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "netherite_sky_controller.png",
+      "title": "Netherite Sky Controller",
+      "description": "Changes the local weather or time of day with a button. Also available in Copper, Iron, Gold, Diamond, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "iron_flux_grinder.png",
+      "title": "Iron Grinder",
+      "description": "Doubles ores and grinds bones, blaze rods and stone. Also available in Copper, Gold, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "gold_flux_sawmill.png",
+      "title": "Gold Sawmill",
+      "description": "Turns logs into six planks and produces sawdust. Also available in Copper, Iron, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "diamond_alloy_smelter.png",
+      "title": "Diamond Alloy Smelter",
+      "description": "Combines materials into Fluxsteel and Aerogold. Also available in Copper, Iron, Gold, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "netherite_flux_crafter.png",
+      "title": "Netherite Crafter",
+      "description": "Automatically crafts items from a configured pattern. Also available in Copper, Iron, Gold, Diamond, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "gold_animal_breeder.png",
+      "title": "Gold Animal Breeder",
+      "description": "Feeds nearby animals so they can breed. Also available in Copper, Iron, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "diamond_flux_infuser.png",
+      "title": "Diamond Infuser",
+      "description": "Infuses materials with Flux to grow crystals and dry obsidian. Also available in Copper, Iron, Gold, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "netherite_flux_enchanter.png",
+      "title": "Netherite Enchanter",
+      "description": "Applies a book’s enchantments to an item. Also available in Copper, Iron, Gold, Diamond, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "fluxium_flux_disenchanter.png",
+      "title": "Fluxium Disenchanter",
+      "description": "Moves an item’s enchantments onto a book. Also available in Copper, Iron, Gold, Diamond, Netherite tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "flux_repairer.png",
+      "title": "Copper Repairer",
+      "description": "Repairs gear using Bottles o’ Enchanting. Also available in Iron, Gold, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "iron_flux_magnet.png",
+      "title": "Iron Magnet",
+      "description": "Pulls dropped items into its inventory. Also available in Copper, Gold, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "gold_moon_spawner.png",
+      "title": "Gold Moon Spawner",
+      "description": "Uses a spawn egg to roll a mob’s loot. Also available in Copper, Iron, Diamond, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "diamond_plant_grower.png",
+      "title": "Diamond Plant Grower",
+      "description": "Grows crops, trees and mushrooms using Aero or Moon Flux. Also available in Copper, Iron, Gold, Netherite, Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "copper_collector.png",
+      "title": "Copper Flux Collector",
+      "description": "A sky-facing collector turns sunlight into Aero Flux by day and moonlight into Moon Flux at night. The collector also comes in Iron, Gold, Diamond, Netherite and Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "iron_tank.png",
+      "title": "Iron Flux Tank",
+      "description": "This tank stores Aero Flux or Moon Flux for a connected network. Copper, Gold, Diamond, Netherite and Fluxium versions have different capacities.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "gold_flux_furnace.png",
+      "title": "Gold Flux Furnace",
+      "description": "The furnace smelts vanilla furnace recipes using stored Flux instead of fuel. It is also available in Copper, Iron, Diamond, Netherite and Fluxium tiers.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "diamond_chunk_loader.png",
+      "title": "Diamond Flux Chunk Loader",
+      "description": "The owner’s chunk loader spends Flux to keep its tier-sized area loaded. Copper, Iron, Gold, Netherite and Fluxium versions load areas of different sizes.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "netherite_flux_energy_converter.png",
+      "title": "Netherite Flux Energy Converter",
+      "description": "This converter turns stored Flux into Forge Energy for connected machines. Copper, Iron, Gold, Diamond and Fluxium versions are also available.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "fluxium_sun_lamp.png",
+      "title": "Fluxium Sun Lamp",
+      "description": "The Sun Lamp uses Aero Flux to help nearby crops, saplings and other plants grow, and prevents hostile mobs from spawning nearby. Copper, Iron, Gold, Diamond and Netherite tiers are also available.",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group.png",
+      "title": "AeroFlux blocks",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_2.png",
+      "title": "AeroFlux blocks 2",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_3.png",
+      "title": "AeroFlux blocks 3",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_4.png",
+      "title": "AeroFlux blocks 4",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_5.png",
+      "title": "AeroFlux blocks 5",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_6.png",
+      "title": "AeroFlux blocks 6",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_7.png",
+      "title": "AeroFlux blocks 7",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_8.png",
+      "title": "AeroFlux blocks 8",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_9.png",
+      "title": "AeroFlux blocks 9",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "group_10.png",
+      "title": "AeroFlux blocks 10",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "items.png",
+      "title": "AeroFlux items",
+      "description": "",
+      "uploaded": "2026-12-13"
+    },
+    {
+      "file": "items_2.png",
+      "title": "AeroFlux items 2",
+      "description": "",
+      "uploaded": "2026-12-13"
+    }
+  ]
+}
