@@ -30,7 +30,7 @@ sourceSets.main.resources {
 // Without the IMC_MAVEN_* login (forks, outside contributors) the build falls back to the jar in libs/.
 def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
 def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
-def imcMaven = imcUser && imcPass && !project.hasProperty('apiFromLibs')
+def imcMaven = imcUser && imcPass
 if (imcMaven) {
     repositories {
         maven {
@@ -203,12 +203,8 @@ dependencies {
     // in libs (built by BEI's apiJar task); the viewer itself is an optional dependency.
     // SMWTI (Show Me What This Is), a look-at overlay of ours. Only its API is compiled against, from the jar
     // in libs (the api package of SMWTI's own jar); the overlay itself is an optional dependency.
-    if (imcMaven) {
-        compileOnly "com.itmecasey:smwti-api:26.3-neoforge-2026.11.3"
-        compileOnly "com.itmecasey:bei-api:26.3-neoforge-2026.11.7"
-    } else {
-        compileOnly files('libs/smwti-api-26.3.jar', 'libs/bei-neoforge-26.3-2026.11.7-api.jar')
-    }
+    compileOnly "com.itmecasey:smwti-api:26.3-neoforge-2026.11.3"
+    compileOnly "com.itmecasey:bei-api:26.3-neoforge-2026.11.7"
 
     // Claim mods, compiled against only: the protection layer loads their classes when they are
     // installed and never otherwise. Neither is on the dev runtime. FTB Chunks stands alone here

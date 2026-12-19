@@ -154,6 +154,19 @@ def devMods = !project.hasProperty('beiCheck')
 // -PdevOnly=jade (comma list) puts just those mods back into a -PbeiCheck run.
 def devOnly = (project.findProperty('devOnly') ?: '').toString().split(',') as List
 
+repositories {
+    def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+    def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+    if (imcUser && imcPass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+
 dependencies {
     // Optional mods: compiled against, never required. The look-at, recipe viewer and AE2 mods
     // also run in the dev client and the self-test; the rest are compile-only.
@@ -190,8 +203,8 @@ dependencies {
     // in libs (built by BEI's apiJar task); the viewer itself is an optional dependency.
     // SMWTI (Show Me What This Is), a look-at overlay of ours. Only its API is compiled against, from the jar
     // in libs (the api package of SMWTI's own jar); the overlay itself is an optional dependency.
-    compileOnly files('libs/smwti-neoforge-1.21.1-2026.11.2-api.jar')
-    compileOnly files('libs/bei-neoforge-1.21.1-2026.11.4-api.jar')
+    compileOnly 'com.itmecasey:smwti-api:1.21.1-neoforge-2026.11.2'
+    compileOnly 'com.itmecasey:bei-api:1.21.1-neoforge-2026.11.7'
     compileOnly "maven.modrinth:emi:${emi_version}"
     compileOnly "maven.modrinth:wthit:${wthit_version}"
     compileOnly "maven.modrinth:badpackets:${badpackets_version}"

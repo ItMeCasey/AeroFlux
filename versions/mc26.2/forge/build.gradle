@@ -52,7 +52,7 @@ minecraft {
 // Without the IMC_MAVEN_* login (forks, outside contributors) the build falls back to the jar in libs/.
 def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
 def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
-def imcMaven = imcUser && imcPass && !project.hasProperty('apiFromLibs')
+def imcMaven = imcUser && imcPass
 if (imcMaven) {
     repositories {
         maven {
@@ -104,12 +104,8 @@ dependencies {
     // the jar in libs (built by SMWTI's apiJar task); the overlay itself is an optional dependency.
     // BEI (Barely Enough Items), a recipe viewer of ours. Only its API is compiled against, from the jar
     // in libs (built by BEI's apiJar task); the viewer itself is an optional dependency.
-    if (imcMaven) {
-        compileOnly "com.itmecasey:smwti-api:26.2-forge-2026.11.3"
-        compileOnly "com.itmecasey:bei-api:26.2-forge-2026.11.7"
-    } else {
-        compileOnly files('libs/smwti-api-26.2.jar', 'libs/bei-forge-26.2-2026.11.7-api.jar')
-    }
+    compileOnly "com.itmecasey:smwti-api:26.2-forge-2026.11.3"
+    compileOnly "com.itmecasey:bei-api:26.2-forge-2026.11.7"
 }
 
 // mods.toml and pack.mcmeta are templates: this fills in their ${} values from gradle.properties

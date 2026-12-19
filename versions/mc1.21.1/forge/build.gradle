@@ -66,6 +66,19 @@ repositories {
     mavenCentral()
 }
 
+repositories {
+    def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+    def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+    if (imcUser && imcPass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
 
@@ -83,8 +96,8 @@ dependencies {
     // in libs (built by BEI's apiJar task); the viewer itself is an optional dependency.
     // SMWTI (Show Me What This Is), a look-at overlay of ours. Only its API is compiled against, from the jar
     // in libs (the api package of SMWTI's own jar); the overlay itself is an optional dependency.
-    compileOnly files('libs/smwti-forge-1.21.1-2026.11.2-api.jar')
-    compileOnly files('libs/bei-forge-1.21.1-2026.11.4-api.jar')
+    compileOnly 'com.itmecasey:smwti-api:1.21.1-forge-2026.11.2'
+    compileOnly 'com.itmecasey:bei-api:1.21.1-forge-2026.11.7'
     compileOnly("maven.modrinth:jei:${jei_version}") { transitive = false }
 }
 
