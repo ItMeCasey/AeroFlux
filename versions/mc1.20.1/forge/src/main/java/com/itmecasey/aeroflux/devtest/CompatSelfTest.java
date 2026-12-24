@@ -74,6 +74,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * <p>The blocks are built in a layer of their own. The viewer checks wait for the machine checks,
  * which add the import rule they look for. There is no Create check on this version.
  */
+@SuppressWarnings("deprecation") // WTHIT offers no other way to ask for a loaded plugin
 final class CompatSelfTest {
     private static final int Y = 312;
     private static final int SETTLE = 40;
@@ -210,7 +211,7 @@ final class CompatSelfTest {
         if (ModList.get().isLoaded("exdeorum")) {
             List<SieveRoll> real = RecipeImportsSync.sieve();
             List<ViewerRecipes.SievePage> realPages = ViewerRecipes.sievePages(real);
-            ItemStack stringMesh = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("exdeorum:string_mesh")));
+            ItemStack stringMesh = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("exdeorum:string_mesh")));
             boolean gravelPage = realPages.stream().anyMatch(page -> page.material().test(new ItemStack(Items.GRAVEL))
                     && page.mesh().test(stringMesh));
             int listed = realPages.stream().mapToInt(page -> page.drops().size()).sum();
@@ -269,7 +270,7 @@ final class CompatSelfTest {
     }
 
     private static BlockState mekanismTank() {
-        return BuiltInRegistries.BLOCK.get(new ResourceLocation("mekanism:basic_fluid_tank")).defaultBlockState();
+        return BuiltInRegistries.BLOCK.get(ResourceLocation.parse("mekanism:basic_fluid_tank")).defaultBlockState();
     }
 
     private static void placePipe(BlockPos pos) {
@@ -344,7 +345,7 @@ final class CompatSelfTest {
             }
             SelfTest.check("crafttweaker: every recipe machine has its own manager", managers);
 
-            Optional<? extends Recipe<?>> kept = level.getRecipeManager().byKey(new ResourceLocation("crafttweaker:aeroflux_selftest_kept"));
+            Optional<? extends Recipe<?>> kept = level.getRecipeManager().byKey(ResourceLocation.parse("crafttweaker:aeroflux_selftest_kept"));
             boolean added = kept.isPresent() && kept.get() instanceof FluxRecipe recipe
                     && recipe.machine() == MachineType.GRINDER && recipe.time() == 40 && recipe.flux() == 5
                     && recipe.inputs().size() == 1 && recipe.inputs().get(0).count() == 2
@@ -357,8 +358,8 @@ final class CompatSelfTest {
             SelfTest.check("crafttweaker: a script adds a Grinder recipe with counts and chances", added);
             // The script added this one too, just before removing it.
             SelfTest.check("crafttweaker: a script removes a recipe by name", kept.isPresent()
-                    && level.getRecipeManager().byKey(new ResourceLocation("crafttweaker:aeroflux_selftest_removed")).isEmpty());
-            Optional<? extends Recipe<?>> water = level.getRecipeManager().byKey(new ResourceLocation("crafttweaker:aeroflux_selftest_water"));
+                    && level.getRecipeManager().byKey(ResourceLocation.parse("crafttweaker:aeroflux_selftest_removed")).isEmpty());
+            Optional<? extends Recipe<?>> water = level.getRecipeManager().byKey(ResourceLocation.parse("crafttweaker:aeroflux_selftest_water"));
             SelfTest.check("crafttweaker: a Purifier recipe keeps its flux type and water",
                     water.isPresent() && water.get() instanceof FluxRecipe recipe && recipe.water() == 100
                             && recipe.fluxType() == FluxType.AERO);
@@ -404,7 +405,7 @@ final class CompatSelfTest {
             BlockState state = com.itmecasey.aeroflux.compat.create.CreateContent.converter(Tier.COPPER).get().defaultBlockState()
                     .setValue(com.itmecasey.aeroflux.compat.create.StressConverterBlock.FACING, Direction.EAST);
             level.setBlock(converter, state, Block.UPDATE_ALL);
-            Block shaftBlock = BuiltInRegistries.BLOCK.get(new ResourceLocation("create", "shaft"));
+            Block shaftBlock = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("create", "shaft"));
             level.setBlock(shaft, shaftBlock.defaultBlockState()
                     .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS, Direction.Axis.X), Block.UPDATE_ALL);
             ((com.itmecasey.aeroflux.compat.create.StressConverterBlockEntity) level.getBlockEntity(converter)).tank()

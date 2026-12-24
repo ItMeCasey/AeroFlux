@@ -69,7 +69,7 @@ public interface FluxRecipeManager extends IRecipeManager<FluxRecipe> {
 
     private void add(String name, IIngredientWithAmount[] inputs, Percentaged<IItemStack>[] outputs,
                      Percentaged<IItemStack>[] silkOutputs, int time, int flux, String fluxType, int water) {
-        ResourceLocation id = new ResourceLocation("crafttweaker", fixRecipeName(name));
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("crafttweaker", fixRecipeName(name));
         FluxRecipe recipe = build(id, machine(), List.of(inputs), List.of(outputs), List.of(silkOutputs), time, flux,
                 fluxType(fluxType), water);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, recipe));

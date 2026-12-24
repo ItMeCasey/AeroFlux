@@ -56,7 +56,7 @@ public class AeroFluxWthitCommonPlugin implements IWailaCommonPlugin {
         public void appendData(IDataWriter data, IServerAccessor<BlockEntity> accessor, IPluginConfig config) {
             BlockEntity entity = accessor.getTarget();
             ListTag lines = new ListTag();
-            for (Component line : LookInfo.lines(accessor.getWorld(), entity)) {
+            for (Component line : LookInfo.lines(accessor.getLevel(), entity)) {
                 lines.add(StringTag.valueOf(Component.Serializer.toJson(line)));
             }
             data.raw().put(TAG, lines);

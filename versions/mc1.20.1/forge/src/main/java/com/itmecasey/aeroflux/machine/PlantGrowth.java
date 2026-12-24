@@ -118,7 +118,7 @@ public final class PlantGrowth {
         String path = id.getPath();
         for (String ending : List.of("_sapling", "_propagule")) {
             if (path.endsWith(ending)) {
-                ResourceLocation wanted = new ResourceLocation(id.getNamespace(),
+                ResourceLocation wanted = ResourceLocation.fromNamespaceAndPath(id.getNamespace(),
                         path.substring(0, path.length() - ending.length()) + suffix);
                 Item item = BuiltInRegistries.ITEM.get(wanted);
                 return item == Items.AIR ? null : item;

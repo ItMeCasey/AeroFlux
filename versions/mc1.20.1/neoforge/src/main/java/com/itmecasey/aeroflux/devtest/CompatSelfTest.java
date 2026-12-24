@@ -74,6 +74,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
  * <p>The blocks are built in a layer of their own. The viewer checks wait for the machine checks,
  * which add the import rule they look for. There is no Create check on this version.
  */
+@SuppressWarnings("deprecation") // WTHIT offers no other way to ask for a loaded plugin
 final class CompatSelfTest {
     private static final int Y = 312;
     private static final int SETTLE = 40;

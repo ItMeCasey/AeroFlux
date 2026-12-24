@@ -152,7 +152,7 @@ final class MachineExtrasSelfTest {
         SelfTest.check("grower: a mangrove propagule grows into mangrove logs with no recipe",
                 count(mangroveGrower, Items.MANGROVE_LOG) > 0);
         if (hammerGrinder != null) {
-            Item crushed = BuiltInRegistries.ITEM.get(new ResourceLocation("exdeorum:crushed_netherrack"));
+            Item crushed = BuiltInRegistries.ITEM.get(ResourceLocation.parse("exdeorum:crushed_netherrack"));
             SelfTest.check("imports: the Grinder runs Ex Deorum's hammer recipes", count(hammerGrinder, crushed) == 2);
         }
         List<ItemStack> cut = outputs(stoneSawmill);

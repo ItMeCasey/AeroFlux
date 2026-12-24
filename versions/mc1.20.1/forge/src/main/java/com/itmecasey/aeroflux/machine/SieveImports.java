@@ -232,7 +232,7 @@ public final class SieveImports {
         } else {
             id = json.getAsString();
         }
-        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation(id));
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
         return item == Items.AIR ? null : new ItemStack(item, Math.max(1, count));
     }
 

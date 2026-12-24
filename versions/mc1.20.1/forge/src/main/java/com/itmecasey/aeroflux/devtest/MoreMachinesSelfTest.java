@@ -434,8 +434,8 @@ final class MoreMachinesSelfTest {
         }
         SieveImports.useForTest(null);
         List<SieveRoll> rolls = SieveImports.of(level);
-        Item stringMesh = BuiltInRegistries.ITEM.get(new ResourceLocation("exdeorum:string_mesh"));
-        Item boron = BuiltInRegistries.ITEM.get(new ResourceLocation("exdeorum:boron_ore_chunk"));
+        Item stringMesh = BuiltInRegistries.ITEM.get(ResourceLocation.parse("exdeorum:string_mesh"));
+        Item boron = BuiltInRegistries.ITEM.get(ResourceLocation.parse("exdeorum:boron_ore_chunk"));
         ItemStack gravel = new ItemStack(Items.GRAVEL);
         ItemStack mesh = new ItemStack(stringMesh);
         boolean gravelThroughString = rolls.stream().anyMatch(roll -> roll.runs(gravel, mesh));
@@ -444,7 +444,7 @@ final class MoreMachinesSelfTest {
         SelfTest.check("sifter: Ex Deorum's own sieve recipes come through, its own items included",
                 rolls.size() > 300 && gravelThroughString && ownItems);
         SelfTest.check("sifter: Ex Deorum's string mesh fits the mesh slot", SieveImports.isMesh(level, mesh));
-        boolean boronAdded = BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(new ResourceLocation("c:ores/boron"))).iterator().hasNext();
+        boolean boronAdded = BuiltInRegistries.ITEM.getTagOrEmpty(ItemTags.create(ResourceLocation.parse("c:ores/boron"))).iterator().hasNext();
         SelfTest.check("sifter: an Ex Deorum recipe whose load condition fails is left out",
                 boronAdded || rolls.stream().noneMatch(roll -> roll.product().getItem() == boron));
     }

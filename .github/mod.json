@@ -72,5 +72,13 @@
       ]
     }
   },
-  "strip_from_jar": "/devtest/"
+  "strip_from_jar": "/devtest/",
+  "log_gate": {
+    "expected": [
+      {
+        "match": "^\\[WTHIT\\] (Found plugins registered via legacy|\\[ae2:wthit\\]$|The method will be removed on Minecraft 1\\.21)",
+        "reason": "WTHIT's note about Applied Energistics' plugin, not ours"
+      }
+    ]
+  }
 }
