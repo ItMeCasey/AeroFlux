@@ -65,8 +65,8 @@ final class SifterRecipeCategory implements IRecipeCategory<ViewerRecipes.SieveP
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, ViewerRecipes.SievePage page, IFocusGroup focuses) {
-        builder.addInputSlot(1, SLOT).setStandardSlotBackground().addIngredients(page.material());
-        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 1 + SLOT, SLOT).setStandardSlotBackground().addIngredients(page.mesh());
+        builder.addInputSlot(1, SLOT).setStandardSlotBackground().add(page.material());
+        builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 1 + SLOT, SLOT).setStandardSlotBackground().add(page.mesh());
         List<SieveRoll> drops = page.drops();
         for (int i = 0; i < drops.size(); i++) {
             SieveRoll drop = drops.get(i);

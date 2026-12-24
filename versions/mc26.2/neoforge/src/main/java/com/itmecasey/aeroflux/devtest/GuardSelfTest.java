@@ -347,17 +347,17 @@ final class GuardSelfTest {
         CompoundTag legacy = new CompoundTag();
         legacy.put("loaders", list);
 
-        DataResult<ChunkLoaderRegistry> parsed = ChunkLoaderRegistry.TYPE.codec().parse(NbtOps.INSTANCE, legacy);
+        DataResult<ChunkLoaderRegistry> parsed = ChunkLoaderRegistry.TYPE.codecFactory().create(null).parse(NbtOps.INSTANCE, legacy);
         ChunkLoaderRegistry registry = parsed.result().orElse(null);
         SelfTest.check("save: a loader list saved before versioning loads", registry != null
                 && registry.get(at).map(entry::equals).orElse(false) && registry.loadedVersion() == 0);
         if (registry == null) {
             return;
         }
-        Tag written = ChunkLoaderRegistry.TYPE.codec().encodeStart(NbtOps.INSTANCE, registry).getOrThrow();
+        Tag written = ChunkLoaderRegistry.TYPE.codecFactory().create(null).encodeStart(NbtOps.INSTANCE, registry).getOrThrow();
         SelfTest.check("save: a loader list is written with the current version", written instanceof CompoundTag tag
                 && tag.getIntOr(SaveSchema.TAG, 0) == SaveSchema.Kind.CHUNK_LOADER_REGISTRY.current());
-        ChunkLoaderRegistry again = ChunkLoaderRegistry.TYPE.codec().parse(NbtOps.INSTANCE, written).result().orElse(null);
+        ChunkLoaderRegistry again = ChunkLoaderRegistry.TYPE.codecFactory().create(null).parse(NbtOps.INSTANCE, written).result().orElse(null);
         SelfTest.check("save: a current loader list round-trips", again != null && again.get(at).map(entry::equals).orElse(false)
                 && again.loadedVersion() == SaveSchema.Kind.CHUNK_LOADER_REGISTRY.current());
     }
