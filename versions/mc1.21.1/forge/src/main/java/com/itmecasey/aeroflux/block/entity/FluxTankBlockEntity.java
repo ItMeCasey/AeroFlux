@@ -193,7 +193,7 @@ public class FluxTankBlockEntity extends BlockEntity implements MenuProvider, Ta
      * The flux lives in the component on items, so it is not saved a second time in the block data.
      * The version stamp goes too, so a picked-up tank still stacks with a crafted one.
      */
-    // Forge marks it deprecated only to say it is made to be overridden.
+    // Deprecated in Minecraft for callers; overriding it is how a block keeps data off its item.
     @SuppressWarnings("deprecation")
     @Override
     public void removeComponentsFromTag(CompoundTag tag) {
