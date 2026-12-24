@@ -76,6 +76,30 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Attempted to load class net\\.minecraft\\.client\\.gui\\.components\\.DebugScreenOverlay which is not present",
+        "reason": "a KubeJS mixin aimed at the client, logged while KubeJS prepares its mixins"
+      },
+      {
+        "match": "^Failed to load plugin thedarkcolour\\.exdeorum\\.compat\\.kubejs",
+        "reason": "Ex Deorum lists a KubeJS plugin it does not ship"
+      },
+      {
+        "match": "^Unknown item minecraft:chain in compost colors source",
+        "reason": "Ex Deorum still uses an old item name"
+      },
+      {
+        "match": "^Couldn't parse data file 'exdeorum:.*minecraft:tall_flowers",
+        "reason": "Ex Deorum still uses an old item tag"
+      },
+      {
+        "match": "^Plugin dev\\.latvian\\.mods\\.kubejs\\.plugin\\.builtin\\.BuiltinKubeJSClientPlugin does not load on server side",
+        "reason": "KubeJS skips its own client plugin"
+      },
+      {
+        "match": "^Mod .*rhino-.*\\.jar\\)? is using the deprecated 'lowcodefml' language loader",
+        "reason": "KubeJS' Rhino library"
+      },
+      {
         "match": "^Error loading class: (net/minecraftforge/common/ForgeTier|org/jetbrains/annotations/ApiStatus\\$ScheduledForRemoval) ",
         "reason": "WTHIT's mixin for a class that only Forge has, and an annotation it looks up; WTHIT skips both"
       },
