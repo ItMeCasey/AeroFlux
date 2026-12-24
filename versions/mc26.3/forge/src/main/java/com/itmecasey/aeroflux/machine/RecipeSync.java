@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +28,6 @@ import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 
@@ -65,14 +65,13 @@ public final class RecipeSync {
                 .networkProtocolVersion(1)
                 .optional()
                 .simpleChannel()
-                .messageBuilder(Message.class, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder((message, buf) -> write(buf, message))
-                .decoder(RecipeSync::read)
-                .consumerNetworkThread((message, context) -> {
+                .play()
+                .clientbound()
+                .add(Message.class, StreamCodec.of(RecipeSync::write, RecipeSync::read), (message, context) -> {
                     receive(message);
                     context.setPacketHandled(true);
                 })
-                .add();
+                .build();
     }
 
     /** The message as the server would send it now. */

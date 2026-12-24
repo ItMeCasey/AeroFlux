@@ -3,13 +3,13 @@ package com.itmecasey.aeroflux.machine.configurator;
 import com.itmecasey.aeroflux.Ids;
 import com.itmecasey.aeroflux.core.configurator.ConfiguratorPresets;
 import com.itmecasey.aeroflux.registry.ModItems;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.network.CustomPayloadEvent;
 import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 
@@ -38,17 +38,16 @@ public record ConfiguratorPayload(boolean offhand, int action, int slot, String 
                 .networkProtocolVersion(1)
                 .optional()
                 .simpleChannel()
-                .messageBuilder(ConfiguratorPayload.class, NetworkDirection.PLAY_TO_SERVER)
-                .encoder((payload, buf) -> {
+                .play()
+                .serverbound()
+                .addMain(ConfiguratorPayload.class, StreamCodec.of((buf, payload) -> {
                     buf.writeBoolean(payload.offhand());
                     buf.writeVarInt(payload.action());
                     buf.writeVarInt(payload.slot());
                     buf.writeUtf(payload.name(), ConfiguratorPresets.NAME_MAX * 4);
-                })
-                .decoder(buf -> new ConfiguratorPayload(buf.readBoolean(), buf.readVarInt(), buf.readVarInt(),
-                        buf.readUtf(ConfiguratorPresets.NAME_MAX * 4)))
-                .consumerMainThread(ConfiguratorPayload::handle)
-                .add();
+                }, buf -> new ConfiguratorPayload(buf.readBoolean(), buf.readVarInt(), buf.readVarInt(),
+                        buf.readUtf(ConfiguratorPresets.NAME_MAX * 4))), ConfiguratorPayload::handle)
+                .build();
     }
 
     /** Sends this button press from the client to the server. */

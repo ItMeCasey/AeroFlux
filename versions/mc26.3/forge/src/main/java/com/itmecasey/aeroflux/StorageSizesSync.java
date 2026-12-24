@@ -1,5 +1,6 @@
 package com.itmecasey.aeroflux;
 
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -9,7 +10,6 @@ import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 import net.minecraftforge.server.ServerLifecycleHooks;
@@ -39,16 +39,16 @@ public final class StorageSizesSync {
                 .networkProtocolVersion(1)
                 .optional()
                 .simpleChannel()
-                .messageBuilder(Message.class, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder((message, buf) -> message.table().write(buf))
-                .decoder(buf -> new Message(StorageSizes.Table.read(buf)))
+                .play()
+                .clientbound()
                 // Taking the table is a single write, safe on the network thread, and it then lands
                 // before the chunk data that follows it is turned into block entities.
-                .consumerNetworkThread((message, context) -> {
+                .add(Message.class, StreamCodec.of((buf, message) -> message.table().write(buf),
+                        buf -> new Message(StorageSizes.Table.read(buf))), (message, context) -> {
                     StorageSizes.useServerSizes(message.table());
                     context.setPacketHandled(true);
                 })
-                .add();
+                .build();
     }
 
     @SubscribeEvent
