@@ -129,7 +129,8 @@ final class CompatSelfTest {
 
         // The client's way: the server's imports and drops come in one message.
         RecipeImportsSync.Payload sent = RecipeImportsSync.current(level);
-        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(),
+                net.neoforged.neoforge.network.connection.ConnectionType.NEOFORGE);
         RecipeImportsSync.Payload.CODEC.encode(buf, sent);
         RecipeImportsSync.Payload received = RecipeImportsSync.Payload.CODEC.decode(buf);
         boolean same = true;

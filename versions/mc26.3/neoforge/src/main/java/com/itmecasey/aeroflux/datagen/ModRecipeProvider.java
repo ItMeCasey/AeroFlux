@@ -138,7 +138,7 @@ public class ModRecipeProvider extends RecipeProvider {
         // Fluxsteel, so it is copper, glass and redstone around the Moon Crystal its art shows.
         shaped(RecipeCategory.TOOLS, ModItems.FLUX_CONFIGURATOR.get())
                 .define('C', Tags.Items.INGOTS_COPPER)
-                .define('G', Tags.Items.GLASS_PANES)
+                .define('G', Tags.BlockItems.GLASS_PANES.item())
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('M', ModItems.MOON_CRYSTAL.get())
                 .define('D', ModItems.FLUX_DUST.get())
@@ -266,7 +266,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void collectorsAndTanks() {
         // Glass to catch the sky over a copper frame, built from things found on the first day.
         shaped(RecipeCategory.MISC, ModBlocks.collector(Tier.COPPER).get())
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .define('C', Tags.Items.INGOTS_COPPER)
                 .define('D', ModItems.FLUX_DUST.get())
                 .pattern("GGG")
@@ -275,7 +275,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy(getHasName(ModItems.FLUX_DUST.get()), has(ModItems.FLUX_DUST.get()))
                 .save(output);
         shaped(RecipeCategory.MISC, ModBlocks.tank(Tier.COPPER).get())
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .define('C', Tags.Items.INGOTS_COPPER)
                 .define('B', Items.BUCKET)
                 .pattern("CGC")
@@ -321,8 +321,8 @@ public class ModRecipeProvider extends RecipeProvider {
             // Vanilla takes enchantments off with a grindstone, so the disenchanter is built around one too.
             case DISENCHANTER -> new MachineParts(Items.GRINDSTONE, moonCrystal, fluxsteel, ModItems.FLUXSTEEL_INGOT.get());
             // A composter is vanilla's bone meal machine; the glass is the growing chamber.
-            case PLANT_GROWER -> new MachineParts(Items.COMPOSTER, tag(Tags.Items.GLASS_BLOCKS_COLORLESS),
-                    tag(Tags.Items.GLASS_BLOCKS_COLORLESS), ModItems.FLUX_DUST.get());
+            case PLANT_GROWER -> new MachineParts(Items.COMPOSTER, tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()),
+                    tag(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()), ModItems.FLUX_DUST.get());
             case CRAFTER -> new MachineParts(Items.CRAFTING_TABLE, tag(Tags.Items.INGOTS_IRON), copper, ModItems.FLUX_DUST.get());
             case PURIFIER -> new MachineParts(Items.CAULDRON, tag(Tags.Items.INGOTS_IRON), copper, ModItems.FLUX_DUST.get());
             case SIFTER -> new MachineParts(Items.SCAFFOLDING, Ingredient.of(Items.STRING), copper, ModItems.FLUX_DUST.get());
@@ -403,7 +403,7 @@ public class ModRecipeProvider extends RecipeProvider {
             RecipeOutput target = type == ConverterType.AE ? output.withConditions(new ModLoadedCondition("ae2")) : output;
             Ingredient core = type == ConverterType.AE
                     ? tag(ItemTags.create(Identifier.fromNamespaceAndPath("c", "gems/fluix")))
-                    : tag(Tags.Items.STORAGE_BLOCKS_REDSTONE);
+                    : tag(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item());
             shaped(RecipeCategory.REDSTONE, ModBlocks.converter(type, Tier.COPPER).get())
                     .define('C', Tags.Items.INGOTS_COPPER)
                     .define('X', core)
@@ -519,15 +519,15 @@ public class ModRecipeProvider extends RecipeProvider {
     // --- Grinder -----------------------------------------------------------------------------
 
     private void grinder() {
-        ore("iron", Tags.Items.ORES_IRON, Items.RAW_IRON, 2);
-        ore("gold", Tags.Items.ORES_GOLD, Items.RAW_GOLD, 2);
-        ore("copper", Tags.Items.ORES_COPPER, Items.RAW_COPPER, 2);
-        ore("coal", Tags.Items.ORES_COAL, Items.COAL, 2);
-        ore("diamond", Tags.Items.ORES_DIAMOND, Items.DIAMOND, 2);
-        ore("emerald", Tags.Items.ORES_EMERALD, Items.EMERALD, 2);
-        ore("lapis", Tags.Items.ORES_LAPIS, Items.LAPIS_LAZULI, 8);
-        ore("redstone", Tags.Items.ORES_REDSTONE, Items.REDSTONE, 8);
-        ore("quartz", Tags.Items.ORES_QUARTZ, Items.QUARTZ, 2);
+        ore("iron", Tags.BlockItems.ORES_IRON.item(), Items.RAW_IRON, 2);
+        ore("gold", Tags.BlockItems.ORES_GOLD.item(), Items.RAW_GOLD, 2);
+        ore("copper", Tags.BlockItems.ORES_COPPER.item(), Items.RAW_COPPER, 2);
+        ore("coal", Tags.BlockItems.ORES_COAL.item(), Items.COAL, 2);
+        ore("diamond", Tags.BlockItems.ORES_DIAMOND.item(), Items.DIAMOND, 2);
+        ore("emerald", Tags.BlockItems.ORES_EMERALD.item(), Items.EMERALD, 2);
+        ore("lapis", Tags.BlockItems.ORES_LAPIS.item(), Items.LAPIS_LAZULI, 8);
+        ore("redstone", Tags.BlockItems.ORES_REDSTONE.item(), Items.REDSTONE, 8);
+        ore("quartz", Tags.BlockItems.ORES_QUARTZ.item(), Items.QUARTZ, 2);
 
         grind("bone", Ingredient.of(Items.BONE), List.of(out(Items.BONE_MEAL, 6, 1.0F)), 100);
         grind("blaze_rod", Ingredient.of(Items.BLAZE_ROD), List.of(out(Items.BLAZE_POWDER, 4, 1.0F)), 100);
@@ -744,15 +744,15 @@ public class ModRecipeProvider extends RecipeProvider {
 
     /** Ore washed into three times its raw material, half as much again as the Grinder gives. */
     private void purifier() {
-        purify("iron", Tags.Items.ORES_IRON, Items.RAW_IRON, 3);
-        purify("gold", Tags.Items.ORES_GOLD, Items.RAW_GOLD, 3);
-        purify("copper", Tags.Items.ORES_COPPER, Items.RAW_COPPER, 3);
-        purify("coal", Tags.Items.ORES_COAL, Items.COAL, 3);
-        purify("diamond", Tags.Items.ORES_DIAMOND, Items.DIAMOND, 3);
-        purify("emerald", Tags.Items.ORES_EMERALD, Items.EMERALD, 3);
-        purify("lapis", Tags.Items.ORES_LAPIS, Items.LAPIS_LAZULI, 12);
-        purify("redstone", Tags.Items.ORES_REDSTONE, Items.REDSTONE, 12);
-        purify("quartz", Tags.Items.ORES_QUARTZ, Items.QUARTZ, 3);
+        purify("iron", Tags.BlockItems.ORES_IRON.item(), Items.RAW_IRON, 3);
+        purify("gold", Tags.BlockItems.ORES_GOLD.item(), Items.RAW_GOLD, 3);
+        purify("copper", Tags.BlockItems.ORES_COPPER.item(), Items.RAW_COPPER, 3);
+        purify("coal", Tags.BlockItems.ORES_COAL.item(), Items.COAL, 3);
+        purify("diamond", Tags.BlockItems.ORES_DIAMOND.item(), Items.DIAMOND, 3);
+        purify("emerald", Tags.BlockItems.ORES_EMERALD.item(), Items.EMERALD, 3);
+        purify("lapis", Tags.BlockItems.ORES_LAPIS.item(), Items.LAPIS_LAZULI, 12);
+        purify("redstone", Tags.BlockItems.ORES_REDSTONE.item(), Items.REDSTONE, 12);
+        purify("quartz", Tags.BlockItems.ORES_QUARTZ.item(), Items.QUARTZ, 3);
     }
 
     private void purify(String name, TagKey<Item> ore, ItemLike product, int count) {
@@ -769,7 +769,7 @@ public class ModRecipeProvider extends RecipeProvider {
             ItemLike crystal = kind == LampKind.SUN ? ModItems.AERO_CRYSTAL.get() : ModItems.MOON_CRYSTAL.get();
             shaped(RecipeCategory.MISC, ModBlocks.lamp(kind, Tier.COPPER).get())
                     .define('C', Tags.Items.INGOTS_COPPER)
-                    .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                    .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                     .define('X', crystal)
                     .define('D', ModItems.FLUX_DUST.get())
                     .pattern("CGC")
