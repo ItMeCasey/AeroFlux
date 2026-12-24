@@ -199,6 +199,8 @@ public class FluxTankBlockEntity extends BlockEntity implements MenuProvider, Ta
      * The flux lives in the component on items, so it is not saved a second time in the block data.
      * The tank saves under the "Fluid" key (see {@link FluidTank#writeToNBT}).
      */
+    // Deprecated in Minecraft for callers; overriding it is how a block keeps data off its item.
+    @SuppressWarnings("deprecation")
     @Override
     public void removeComponentsFromTag(CompoundTag tag) {
         super.removeComponentsFromTag(tag);

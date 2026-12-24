@@ -90,6 +90,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * <p>The blocks are built in a layer of their own. The viewer checks wait for the machine checks,
  * which add the import rule they look for.
  */
+@SuppressWarnings("deprecation") // WTHIT's IPluginInfo has no replacement
 final class CompatSelfTest {
     private static final int Y = 312;
     private static final int SETTLE = 40;

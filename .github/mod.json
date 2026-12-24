@@ -76,6 +76,10 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Error loading class: (net/minecraftforge/common/ForgeTier|org/jetbrains/annotations/ApiStatus\\$ScheduledForRemoval) ",
+        "reason": "WTHIT's mixin for a class that only Forge has, and an annotation it looks up; WTHIT skips both"
+      },
+      {
         "match": "^theoneprobe config just got changed on the file system!$",
         "reason": "The One Probe noticing its own new config file"
       },

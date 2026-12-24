@@ -42,7 +42,7 @@ public class AeroFluxWthitClientPlugin implements IWailaClientPlugin {
         public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
             Tag saved = accessor.getData().raw().get(AeroFluxWthitCommonPlugin.TAG);
             List<Component> lines = saved == null ? List.of() : ComponentSerialization.CODEC.listOf()
-                    .parse(accessor.getWorld().registryAccess().createSerializationContext(NbtOps.INSTANCE), saved)
+                    .parse(accessor.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE), saved)
                     .result().orElse(List.of());
             lines.forEach(tooltip::addLine);
         }
