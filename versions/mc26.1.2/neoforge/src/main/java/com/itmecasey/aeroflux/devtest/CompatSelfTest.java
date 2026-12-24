@@ -153,7 +153,7 @@ final class CompatSelfTest {
                 world.machine(dimension, scriptMachine.getX(), scriptMachine.getY() + 5, scriptMachine.getZ()) == null
                         && world.player("nobody-by-this-name") == null);
         SelfTest.check("scripts: a read in a chunk that is not loaded gives nothing and loads nothing",
-                world.machine(dimension, 400_000, 64, 400_000) == null && !level.hasChunkAt(new BlockPos(400_000, 64, 400_000)));
+                world.machine(dimension, 400_000, 64, 400_000) == null && !level.hasChunk(400_000 >> 4, 400_000 >> 4));
 
         List<ScriptEvents.Event> seen = new ArrayList<>();
         ScriptEvents.on("selftest", ScriptEvents.PIPE_MODE_CHANGED, seen::add);

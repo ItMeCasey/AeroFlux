@@ -5,6 +5,7 @@ import com.itmecasey.aeroflux.registry.ModFluids;
 import com.itmecasey.aeroflux.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
@@ -20,7 +21,7 @@ public class ModFluidTagProvider extends IntrinsicHolderTagsProvider<Fluid> {
     @SuppressWarnings("deprecation")
     public ModFluidTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
                                ExistingFileHelper existingFileHelper) {
-        super(output, Registries.FLUID, lookupProvider, fluid -> fluid.builtInRegistryHolder().key(),
+        super(output, Registries.FLUID, lookupProvider, fluid -> BuiltInRegistries.FLUID.getResourceKey(fluid).orElseThrow(),
                 AeroFlux.MODID, existingFileHelper);
     }
 

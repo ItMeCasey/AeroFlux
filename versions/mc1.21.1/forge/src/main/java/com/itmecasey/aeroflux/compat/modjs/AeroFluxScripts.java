@@ -125,7 +125,7 @@ public final class AeroFluxScripts implements ScriptWorld {
     public ScriptInfo.Network network(String dimension, int x, int y, int z, PipeType pipe) {
         ServerLevel level = level(dimension);
         BlockPos pos = new BlockPos(x, y, z);
-        if (level == null || !level.hasChunkAt(pos)) {
+        if (level == null || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
             return null;
         }
         LaneNetwork network = TransferNetworks.networkFor(level, pos, pipe);
@@ -181,7 +181,7 @@ public final class AeroFluxScripts implements ScriptWorld {
     private static BlockEntity entityAt(String dimension, int x, int y, int z) {
         ServerLevel level = level(dimension);
         BlockPos pos = new BlockPos(x, y, z);
-        return level == null || !level.hasChunkAt(pos) ? null : level.getBlockEntity(pos);
+        return level == null || !level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4) ? null : level.getBlockEntity(pos);
     }
 
     private static ScriptInfo.Flux flux(BlockEntity entity) {

@@ -5,6 +5,7 @@ import com.itmecasey.aeroflux.registry.ModFluids;
 import com.itmecasey.aeroflux.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
 
@@ -20,8 +21,8 @@ public class ModFluidTagProvider extends FluidTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        tag(ModTags.AERO_FLUX).add(ModFluids.AERO_FLUX.get().builtInRegistryHolder().key(), ModFluids.FLOWING_AERO_FLUX.get().builtInRegistryHolder().key());
-        tag(ModTags.MOON_FLUX).add(ModFluids.MOON_FLUX.get().builtInRegistryHolder().key(), ModFluids.FLOWING_MOON_FLUX.get().builtInRegistryHolder().key());
-        tag(ModTags.TWILIGHT_FLUX).add(ModFluids.TWILIGHT_FLUX.get().builtInRegistryHolder().key(), ModFluids.FLOWING_TWILIGHT_FLUX.get().builtInRegistryHolder().key());
+        tag(ModTags.AERO_FLUX).add(BuiltInRegistries.FLUID.getResourceKey(ModFluids.AERO_FLUX.get()).orElseThrow(), BuiltInRegistries.FLUID.getResourceKey(ModFluids.FLOWING_AERO_FLUX.get()).orElseThrow());
+        tag(ModTags.MOON_FLUX).add(BuiltInRegistries.FLUID.getResourceKey(ModFluids.MOON_FLUX.get()).orElseThrow(), BuiltInRegistries.FLUID.getResourceKey(ModFluids.FLOWING_MOON_FLUX.get()).orElseThrow());
+        tag(ModTags.TWILIGHT_FLUX).add(BuiltInRegistries.FLUID.getResourceKey(ModFluids.TWILIGHT_FLUX.get()).orElseThrow(), BuiltInRegistries.FLUID.getResourceKey(ModFluids.FLOWING_TWILIGHT_FLUX.get()).orElseThrow());
     }
 }

@@ -150,7 +150,7 @@ public final class ViewerRecipes {
     }
 
     private static ItemStack first(Ingredient ingredient) {
-        return ingredient.items().findFirst().map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY);
+        return BuiltInRegistries.ITEM.listElements().filter(ingredient::acceptsItem).findFirst().map(holder -> new ItemStack(holder.value())).orElse(ItemStack.EMPTY);
     }
 
     private static String idPart(ItemStack stack) {

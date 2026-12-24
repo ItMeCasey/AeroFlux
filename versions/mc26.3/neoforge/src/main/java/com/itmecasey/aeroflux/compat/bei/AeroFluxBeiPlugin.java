@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -97,7 +98,7 @@ public class AeroFluxBeiPlugin implements IBeiPlugin {
         FluxRecipe recipe = entry.recipe();
         CustomRecipe.Builder builder = CustomRecipe.builder().id(entry.id().toString());
         for (FluxRecipe.Input input : recipe.inputs()) {
-            builder.input(input.ingredient().items().map(item -> new ItemStack(item, input.count())).toList());
+            builder.input(BuiltInRegistries.ITEM.listElements().filter(input.ingredient()::acceptsItem).map(item -> new ItemStack(item, input.count())).toList());
         }
         List<Float> chances = new ArrayList<>();
         for (FluxRecipe.Output output : recipe.outputs()) {
@@ -154,8 +155,8 @@ public class AeroFluxBeiPlugin implements IBeiPlugin {
 
     private static CustomRecipe sifterRecipe(ViewerRecipes.SievePage page) {
         CustomRecipe.Builder builder = CustomRecipe.builder().id(page.id().toString())
-                .input(page.material().items().map(ItemStack::new).toList())
-                .input(page.mesh().items().map(ItemStack::new).toList());
+                .input(BuiltInRegistries.ITEM.listElements().filter(page.material()::acceptsItem).map(ItemStack::new).toList())
+                .input(BuiltInRegistries.ITEM.listElements().filter(page.mesh()::acceptsItem).map(ItemStack::new).toList());
         for (SieveRoll drop : page.drops()) {
             builder.output(drop.product().create());
         }

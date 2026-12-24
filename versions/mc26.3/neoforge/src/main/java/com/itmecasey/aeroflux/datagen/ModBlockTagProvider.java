@@ -10,6 +10,7 @@ import com.itmecasey.aeroflux.registry.ModTags;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -24,7 +25,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
     /** Tag entries are registry keys since 26.2. */
     private static net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.Block> key(net.minecraft.world.level.block.Block block) {
-        return block.builtInRegistryHolder().key();
+        return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
     }
 
     @Override

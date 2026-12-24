@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -56,7 +57,7 @@ public class SpawnerBlockEntity extends FluxMachineBlockEntity {
     private EntityType<?> mob() {
         ItemStack egg = stackIn(EGG_SLOT);
         EntityType<?> type = egg.getItem() instanceof SpawnEggItem spawnEgg ? spawnEgg.getType(egg.getTag()) : null;
-        return type == null || type.builtInRegistryHolder().is(Tags.EntityTypes.BOSSES) ? null : type;
+        return type == null || type.is(Tags.EntityTypes.BOSSES) ? null : type;
     }
 
     /** Mobs per cycle: one for copper and iron, two for gold and diamond, three above, never past the config. */

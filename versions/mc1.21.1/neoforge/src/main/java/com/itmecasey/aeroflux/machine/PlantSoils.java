@@ -14,6 +14,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -104,7 +105,7 @@ public final class PlantSoils {
     }
 
     private static boolean isIn(Block block, TagKey<Block> tag) {
-        return block.builtInRegistryHolder().is(tag);
+        return BuiltInRegistries.BLOCK.wrapAsHolder(block).is(tag);
     }
 
     private static boolean plantIs(ItemStack seed, String entry) {
@@ -113,7 +114,7 @@ public final class PlantSoils {
             return tag != null && seed.is(TagKey.create(Registries.ITEM, tag));
         }
         ResourceLocation id = ResourceLocation.tryParse(entry);
-        return id != null && seed.getItem().builtInRegistryHolder().is(id);
+        return id != null && BuiltInRegistries.ITEM.wrapAsHolder(seed.getItem()).is(id);
     }
 
     private static boolean soilIs(Block block, String entry) {
@@ -122,7 +123,7 @@ public final class PlantSoils {
             return tag != null && isIn(block, TagKey.create(Registries.BLOCK, tag));
         }
         ResourceLocation id = ResourceLocation.tryParse(entry);
-        return id != null && block.builtInRegistryHolder().is(id);
+        return id != null && BuiltInRegistries.BLOCK.wrapAsHolder(block).is(id);
     }
 
     /** Has the server read the rule files along with the rest of the data packs. */
