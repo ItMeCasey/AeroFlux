@@ -76,6 +76,14 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Mod %s uses the deprecated `logoFile` property.*\\[\\[(badpackets|wthit|waila)\\]\\]",
+        "reason": "WTHIT and its libraries still name their logo the old way, not ours"
+      },
+      {
+        "match": "^Mods loaded with 3 issues$",
+        "reason": "the count of the three logo notes above; a note about our own mod is listed on its own line"
+      },
+      {
         "match": "^Attempted to load class net\\.minecraft\\.client\\.gui\\.components\\.DebugScreenOverlay which is not present",
         "reason": "a KubeJS mixin aimed at the client, logged while KubeJS prepares its mixins"
       },
