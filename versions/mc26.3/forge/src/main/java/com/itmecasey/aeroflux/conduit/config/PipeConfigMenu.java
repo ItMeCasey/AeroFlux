@@ -145,9 +145,9 @@ public class PipeConfigMenu extends AbstractContainerMenu {
     /** Builds the client's copy from what {@link #open} wrote. */
     public static PipeConfigMenu fromNetwork(int containerId, Inventory inventory, FriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
-        PipeType pipe = buf.readEnum(PipeType.class);
-        Face face = buf.readEnum(Face.class);
-        Tier tier = buf.readEnum(Tier.class);
+        PipeType pipe = PipeType.values()[buf.readVarInt()];
+        Face face = Face.values()[buf.readVarInt()];
+        Tier tier = Tier.values()[buf.readVarInt()];
         return new PipeConfigMenu(containerId, inventory, pos, pipe, face, tier);
     }
 
@@ -165,9 +165,9 @@ public class PipeConfigMenu extends AbstractContainerMenu {
     /** What the client needs to build its copy; {@link #fromNetwork} reads it back in the same order. */
     public static void writeOpenData(FriendlyByteBuf buf, BlockPos pos, PipeType pipe, Face face, Tier tier) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(pipe);
-        buf.writeEnum(face);
-        buf.writeEnum(tier);
+        buf.writeVarInt(pipe.ordinal());
+        buf.writeVarInt(face.ordinal());
+        buf.writeVarInt(tier.ordinal());
     }
 
     /**

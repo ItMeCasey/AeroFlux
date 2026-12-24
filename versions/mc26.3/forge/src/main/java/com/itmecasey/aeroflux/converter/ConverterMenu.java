@@ -61,14 +61,14 @@ public class ConverterMenu extends AbstractContainerMenu {
 
     public static void writeOpenData(FriendlyByteBuf buf, BlockPos pos, ConverterType type, Tier tier, Direction facing) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(type);
-        buf.writeEnum(tier);
-        buf.writeEnum(facing);
+        buf.writeVarInt(type.ordinal());
+        buf.writeVarInt(tier.ordinal());
+        buf.writeVarInt(facing.ordinal());
     }
 
     public static ConverterMenu fromNetwork(int containerId, Inventory inventory, FriendlyByteBuf buf) {
-        return new ConverterMenu(containerId, buf.readBlockPos(), buf.readEnum(ConverterType.class), buf.readEnum(Tier.class),
-                buf.readEnum(Direction.class), new SimpleContainerData(DATA_COUNT), null);
+        return new ConverterMenu(containerId, buf.readBlockPos(), ConverterType.values()[buf.readVarInt()], Tier.values()[buf.readVarInt()],
+                Direction.values()[buf.readVarInt()], new SimpleContainerData(DATA_COUNT), null);
     }
 
     // --- What the screen reads ---------------------------------------------------------------

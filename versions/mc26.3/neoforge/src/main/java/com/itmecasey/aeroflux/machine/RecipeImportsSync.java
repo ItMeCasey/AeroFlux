@@ -103,7 +103,7 @@ public final class RecipeImportsSync {
     private static void write(RegistryFriendlyByteBuf buf, Payload payload) {
         buf.writeVarInt(payload.recipes().size());
         payload.recipes().forEach((machine, holders) -> {
-            buf.writeEnum(machine);
+            buf.writeVarInt(machine.ordinal());
             buf.writeVarInt(holders.size());
             for (RecipeHolder<FluxRecipe> holder : holders) {
                 buf.writeIdentifier(holder.id().identifier());
@@ -124,7 +124,7 @@ public final class RecipeImportsSync {
         Map<MachineType, List<RecipeHolder<FluxRecipe>>> recipes = new EnumMap<>(MachineType.class);
         int machines = readCount(buf);
         for (int i = 0; i < machines; i++) {
-            MachineType machine = buf.readEnum(MachineType.class);
+            MachineType machine = MachineType.values()[buf.readVarInt()];
             int count = readCount(buf);
             List<RecipeHolder<FluxRecipe>> holders = new ArrayList<>();
             for (int j = 0; j < count; j++) {

@@ -55,11 +55,11 @@ public class TankMenu extends AbstractContainerMenu {
 
     public static void writeOpenData(FriendlyByteBuf buf, BlockPos pos, Tier tier) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(tier);
+        buf.writeVarInt(tier.ordinal());
     }
 
     public static TankMenu fromNetwork(int containerId, Inventory inventory, FriendlyByteBuf buf) {
-        return new TankMenu(containerId, buf.readBlockPos(), buf.readEnum(Tier.class), new SimpleContainerData(DATA_COUNT), null);
+        return new TankMenu(containerId, buf.readBlockPos(), Tier.values()[buf.readVarInt()], new SimpleContainerData(DATA_COUNT), null);
     }
 
     // --- What the screen reads ---------------------------------------------------------------

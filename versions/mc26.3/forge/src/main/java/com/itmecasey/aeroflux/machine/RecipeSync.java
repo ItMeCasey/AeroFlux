@@ -123,7 +123,7 @@ public final class RecipeSync {
     private static void writeSection(RegistryFriendlyByteBuf buf, Map<MachineType, List<RecipeHolder<FluxRecipe>>> section) {
         buf.writeVarInt(section.size());
         section.forEach((machine, holders) -> {
-            buf.writeEnum(machine);
+            buf.writeVarInt(machine.ordinal());
             buf.writeVarInt(holders.size());
             for (RecipeHolder<FluxRecipe> holder : holders) {
                 buf.writeIdentifier(holder.id().identifier());
@@ -136,7 +136,7 @@ public final class RecipeSync {
         Map<MachineType, List<RecipeHolder<FluxRecipe>>> recipes = new EnumMap<>(MachineType.class);
         int machines = readCount(buf);
         for (int i = 0; i < machines; i++) {
-            MachineType machine = buf.readEnum(MachineType.class);
+            MachineType machine = MachineType.values()[buf.readVarInt()];
             int count = readCount(buf);
             List<RecipeHolder<FluxRecipe>> holders = new ArrayList<>();
             for (int j = 0; j < count; j++) {

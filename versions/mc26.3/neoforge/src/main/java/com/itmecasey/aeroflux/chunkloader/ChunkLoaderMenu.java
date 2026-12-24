@@ -56,12 +56,12 @@ public class ChunkLoaderMenu extends AbstractContainerMenu {
     /** What {@link #fromNetwork} reads back, in the same order. */
     public static void writeOpenData(RegistryFriendlyByteBuf buf, BlockPos pos, Tier tier) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(tier);
+        buf.writeVarInt(tier.ordinal());
     }
 
     /** Builds the client's copy from what {@link FluxChunkLoaderBlockEntity#writeOpenData} wrote. */
     public static ChunkLoaderMenu fromNetwork(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        return new ChunkLoaderMenu(containerId, buf.readBlockPos(), buf.readEnum(Tier.class),
+        return new ChunkLoaderMenu(containerId, buf.readBlockPos(), Tier.values()[buf.readVarInt()],
                 new SimpleContainerData(DATA_COUNT), null);
     }
 

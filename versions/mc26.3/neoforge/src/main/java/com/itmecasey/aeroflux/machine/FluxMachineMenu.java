@@ -137,14 +137,14 @@ public abstract class FluxMachineMenu extends AbstractContainerMenu {
     /** What {@link #readOpenData} reads back, in the same order. */
     public static void writeOpenData(RegistryFriendlyByteBuf buf, BlockPos pos, MachineType machine, Tier tier, Face facing) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(machine);
-        buf.writeEnum(tier);
-        buf.writeEnum(facing);
+        buf.writeVarInt(machine.ordinal());
+        buf.writeVarInt(tier.ordinal());
+        buf.writeVarInt(facing.ordinal());
     }
 
     /** Reads what {@link FluxMachineBlockEntity#writeOpenData} wrote. */
     public static OpenData readOpenData(RegistryFriendlyByteBuf buf) {
-        return new OpenData(buf.readBlockPos(), buf.readEnum(MachineType.class), buf.readEnum(Tier.class), buf.readEnum(Face.class));
+        return new OpenData(buf.readBlockPos(), MachineType.values()[buf.readVarInt()], Tier.values()[buf.readVarInt()], Face.values()[buf.readVarInt()]);
     }
 
     // --- What the screen reads ---------------------------------------------------------------

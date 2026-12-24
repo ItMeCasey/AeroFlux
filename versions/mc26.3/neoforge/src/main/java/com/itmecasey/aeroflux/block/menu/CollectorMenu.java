@@ -82,11 +82,11 @@ public class CollectorMenu extends AbstractContainerMenu {
 
     public static void writeOpenData(RegistryFriendlyByteBuf buf, BlockPos pos, Tier tier) {
         buf.writeBlockPos(pos);
-        buf.writeEnum(tier);
+        buf.writeVarInt(tier.ordinal());
     }
 
     public static CollectorMenu fromNetwork(int containerId, Inventory inventory, RegistryFriendlyByteBuf buf) {
-        return new CollectorMenu(containerId, buf.readBlockPos(), buf.readEnum(Tier.class), new SimpleContainerData(DATA_COUNT), null);
+        return new CollectorMenu(containerId, buf.readBlockPos(), Tier.values()[buf.readVarInt()], new SimpleContainerData(DATA_COUNT), null);
     }
 
     // --- What the screen reads ---------------------------------------------------------------
