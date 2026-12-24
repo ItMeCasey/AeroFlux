@@ -55,8 +55,8 @@ public class AeroFluxWthitCommonPlugin implements IWailaCommonPlugin {
         public void appendData(IDataWriter data, IServerAccessor<BlockEntity> accessor, IPluginConfig config) {
             BlockEntity entity = accessor.getTarget();
             ComponentSerialization.CODEC.listOf()
-                    .encodeStart(accessor.getWorld().registryAccess().createSerializationContext(NbtOps.INSTANCE),
-                            LookInfo.lines(accessor.getWorld(), entity))
+                    .encodeStart(accessor.getLevel().registryAccess().createSerializationContext(NbtOps.INSTANCE),
+                            LookInfo.lines(accessor.getLevel(), entity))
                     .result().ifPresent(lines -> data.raw().put(TAG, lines));
 
             LookInfo.Flux flux = LookInfo.flux(entity);

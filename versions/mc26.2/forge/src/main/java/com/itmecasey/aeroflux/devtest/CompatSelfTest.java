@@ -34,6 +34,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
  * no Forge build for Minecraft 26.1 yet, so nothing is checked for them. The blocks stand in a chunk
  * of their own (x and z from 64, forced loaded by {@link GuardSelfTest}).
  */
+@SuppressWarnings("deprecation") // WTHIT's IPluginInfo has no replacement
 final class CompatSelfTest {
     private static final int Y = 230;
     private static final int OX = 64;

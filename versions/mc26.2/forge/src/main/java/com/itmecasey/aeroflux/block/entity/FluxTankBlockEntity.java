@@ -196,6 +196,8 @@ public class FluxTankBlockEntity extends BlockEntity implements MenuProvider, Ta
      * The Forge tank writes its fluid straight into the block's own tag, under these three keys.
      * The version stamp goes too, so a picked-up tank still stacks with a crafted one.
      */
+    // Deprecated in Minecraft for callers; overriding it is how a block keeps data off its item.
+    @SuppressWarnings("deprecation")
     @Override
     public void removeComponentsFromTag(ValueOutput output) {
         super.removeComponentsFromTag(output);

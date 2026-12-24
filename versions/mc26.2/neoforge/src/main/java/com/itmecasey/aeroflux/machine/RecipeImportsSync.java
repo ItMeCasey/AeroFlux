@@ -20,7 +20,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -101,12 +100,6 @@ public final class RecipeImportsSync {
     private static final int BINOMIAL = 2;
     private static final int SUM = 3;
 
-    private static final Map<MachineType, RecipeSerializer<FluxRecipe>> SERIALIZERS = new EnumMap<>(MachineType.class);
-
-    private static synchronized RecipeSerializer<FluxRecipe> serializer(MachineType machine) {
-        return SERIALIZERS.computeIfAbsent(machine, FluxRecipeSerializer::create);
-    }
-
     private static void write(RegistryFriendlyByteBuf buf, Payload payload) {
         buf.writeVarInt(payload.recipes().size());
         payload.recipes().forEach((machine, holders) -> {
@@ -114,7 +107,7 @@ public final class RecipeImportsSync {
             buf.writeVarInt(holders.size());
             for (RecipeHolder<FluxRecipe> holder : holders) {
                 buf.writeIdentifier(holder.id().identifier());
-                serializer(machine).streamCodec().encode(buf, holder.value());
+                FluxRecipeSerializer.write(buf, holder.value());
             }
         });
         buf.writeVarInt(payload.drops().size());
@@ -136,7 +129,7 @@ public final class RecipeImportsSync {
             List<RecipeHolder<FluxRecipe>> holders = new ArrayList<>();
             for (int j = 0; j < count; j++) {
                 Identifier id = buf.readIdentifier();
-                FluxRecipe recipe = serializer(machine).streamCodec().decode(buf);
+                FluxRecipe recipe = FluxRecipeSerializer.read(machine, buf);
                 ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, id);
                 holders.add(new RecipeHolder<>(key, recipe));
             }

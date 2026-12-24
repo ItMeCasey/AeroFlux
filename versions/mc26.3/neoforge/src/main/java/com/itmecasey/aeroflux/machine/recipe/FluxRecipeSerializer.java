@@ -52,7 +52,7 @@ public final class FluxRecipeSerializer {
         return FluxType.valueOf(name.toUpperCase(Locale.ROOT));
     }
 
-    private static void write(RegistryFriendlyByteBuf buf, FluxRecipe recipe) {
+    public static void write(RegistryFriendlyByteBuf buf, FluxRecipe recipe) {
         buf.writeVarInt(recipe.inputs().size());
         for (FluxRecipe.Input input : recipe.inputs()) {
             Ingredient.CONTENTS_STREAM_CODEC.encode(buf, input.ingredient());
@@ -84,7 +84,7 @@ public final class FluxRecipeSerializer {
         return outputs;
     }
 
-    private static FluxRecipe read(MachineType machine, RegistryFriendlyByteBuf buf) {
+    public static FluxRecipe read(MachineType machine, RegistryFriendlyByteBuf buf) {
         int inputCount = buf.readVarInt();
         List<FluxRecipe.Input> inputs = new ArrayList<>();
         for (int i = 0; i < inputCount; i++) {

@@ -61,6 +61,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * {@link GuardSelfTest}), and the viewer checks wait for the machine checks, which add the import rule
  * they look for.
  */
+@SuppressWarnings("deprecation") // WTHIT's IPluginInfo has no replacement
 final class CompatSelfTest {
     private static final int Y = 230;
     private static final int OX = 64;
