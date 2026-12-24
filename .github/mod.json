@@ -76,6 +76,10 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Registry minecraft:fluid: The object novamachina\\.exnihilosequentia\\..* has been registered twice for the same name exnihilosequentia:",
+        "reason": "Ex Nihilo: Sequentia registers its fluids twice, not ours"
+      },
+      {
         "match": "^\\[WTHIT\\] (Found plugins registered via legacy|\\[ae2:wthit\\]$|The method will be removed on Minecraft 1\\.21)",
         "reason": "WTHIT's note about Applied Energistics' plugin, not ours"
       }
