@@ -1,5 +1,8 @@
 {
   "parent": "forge:item/bucket",
   "loader": "forge:fluid_container",
-  "fluid": "aeroflux:moon_flux"
+  "fluid": "aeroflux:moon_flux",
+  "textures": {
+    "particle": "minecraft:item/bucket"
+  }
 }
