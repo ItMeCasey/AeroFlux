@@ -27,7 +27,8 @@ final class MachineEmiRecipe extends BasicEmiRecipe {
     private final Component imported;
 
     MachineEmiRecipe(EmiRecipeCategory category, RecipeHolder<FluxRecipe> holder) {
-        super(category, holder.id(), WIDTH, 0);
+        // EMI wants a leading slash on ids that are not in the recipe manager, which the imported ones are not
+        super(category, ViewerRecipes.importedLine(holder.id()) == null ? holder.id() : holder.id().withPrefix("/"), WIDTH, 0);
         this.recipe = holder.value();
         for (FluxRecipe.Input input : recipe.inputs()) {
             inputs.add(EmiIngredient.of(input.ingredient(), input.count()));

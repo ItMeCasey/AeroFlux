@@ -57,6 +57,11 @@ public class ModLanguageProvider extends LanguageProvider {
         add("fluid_type." + AeroFlux.MODID + ".aero_flux", "Aero Flux");
         add("fluid_type." + AeroFlux.MODID + ".moon_flux", "Moon Flux");
         add("fluid_type." + AeroFlux.MODID + ".twilight_flux", "Twilight Flux");
+
+        // Fluid tag names, which EMI shows.
+        add("tag.fluid.c.aero_flux", "Aero Flux");
+        add("tag.fluid.c.moon_flux", "Moon Flux");
+        add("tag.fluid.c.twilight_flux", "Twilight Flux");
     }
 
     /** The machine sound subtitles and the creative-only blocks. */

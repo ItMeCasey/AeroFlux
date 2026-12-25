@@ -22,7 +22,7 @@ final class SifterEmiRecipe extends BasicEmiRecipe {
     private final ViewerRecipes.SievePage page;
 
     SifterEmiRecipe(EmiRecipeCategory category, ViewerRecipes.SievePage page) {
-        super(category, page.id(), OUTPUT_X + ViewerRecipes.SIEVE_COLUMNS * SLOT, 3 * SLOT);
+        super(category, page.id().withPrefix("/"), OUTPUT_X + ViewerRecipes.SIEVE_COLUMNS * SLOT, 3 * SLOT);
         this.page = page;
         inputs.add(EmiIngredient.of(page.material()));
         catalysts.add(EmiIngredient.of(page.mesh()));

@@ -67,7 +67,7 @@ public class AeroFluxEmiPlugin implements EmiPlugin {
         for (MachineType machine : List.of(MachineType.ENCHANTER, MachineType.DISENCHANTER)) {
             List<EmiIngredient> blocks = List.of(EmiIngredient.of(tiers(machine)));
             registry.addRecipe(new EmiInfoRecipe(blocks, List.of(Component.translatable("jei.aeroflux.info." + machine.id())),
-                    Ids.mod("info/" + machine.id())));
+                    Ids.mod("/info/" + machine.id())));
         }
     }
 
